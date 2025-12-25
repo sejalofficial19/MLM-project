@@ -1,0 +1,125 @@
+/* MLM System Styles */
+
+.tree-container {
+    font-family: Arial, sans-serif;
+}
+
+.tree-node {
+    margin: 10px 0;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.root-node {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.node-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 12px;
+    user-select: none;
+    color: #007bff;
+}
+
+.tree-children {
+    margin-left: 30px;
+    border-left: 3px solid #007bff;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+
+.stat-item {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.stat-number {
+    font-size: 2em;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.user-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.wallet-balance {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.tier-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.tier-1 { background-color: #ffc107; color: #000; }
+.tier-2 { background-color: #17a2b8; color: #fff; }
+.tier-3 { background-color: #6f42c1; color: #fff; }
+
+.jumbotron {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.btn-block {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+code {
+    background-color: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #e83e8c;
+}
+
+@media (max-width: 768px) {
+    .tree-children {
+        margin-left: 15px;
+        padding-left: 10px;
+    }
+    
+    .node-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

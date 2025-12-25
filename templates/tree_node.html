@@ -1,0 +1,21 @@
+<div class="tree-node" data-level="{{ node.level }}">
+    <div class="node-content">
+        <span class="toggle-btn" onclick="toggleNode(this)">▼</span>
+        <strong>{{ node.user.user.username }}</strong>
+        <a href="{% url 'downline_tree_user' node.user.id %}" class="btn btn-sm btn-outline-info ms-2">View Tree</a>
+        <br>
+        <small>
+            Tier: {{ node.user.get_tier_display_name }} | 
+            Joined: {{ node.user.created_at|date:"M d, Y" }} |
+            Balance: ₹{{ node.user.wallet_balance }}
+        </small>
+    </div>
+    
+    {% if node.children %}
+        <div class="tree-children">
+            {% for child in node.children %}
+                {% include 'tree_node.html' with node=child %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

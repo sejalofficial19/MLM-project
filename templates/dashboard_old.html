@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - MLM System{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Welcome, {{ user.first_name }} {{ user.last_name }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Username:</strong> {{ user.username }}</p>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>Phone:</strong> {{ profile.phone_number }}</p>
+                            <p><strong>Tier:</strong> 
+                                <span class="tier-badge tier-1">{{ profile.get_tier_display_name }}</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Referral Code:</strong> 
+                                <code>{{ profile.referral_code }}</code>
+                            </p>
+                            <p><strong>Wallet Balance:</strong> 
+                                <span class="wallet-balance">₹{{ profile.wallet_balance }}</span>
+                            </p>
+                            {% if profile.referrer %}
+                                <p><strong>Referred By:</strong> {{ profile.referrer.user.username }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{% url 'downline_tree' %}" class="btn btn-primary btn-block mb-2">View Downline</a>
+                    <button class="btn btn-success btn-block" onclick="copyReferralCode()">Copy Referral Code</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Commissions</h5>
+                </div>
+                <div class="card-body">
+                    {% if profile.commissions_received.all %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>Amount</th>
+                                        <th>Level</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for commission in profile.commissions_received.all %}
+                                        {% if forloop.counter <= 5 %}
+                                        <tr>
+                                            <td>{{ commission.from_user.user.username }}</td>
+                                            <td>₹{{ commission.amount }}</td>
+                                            <td>{{ commission.level }}</td>
+                                            <td>{{ commission.created_at|date:"M d, Y" }}</td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No commissions yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="jumbotron">
+        <h1 class="display-4">Welcome to MLM System</h1>
+        <p class="lead">Join our network and start earning commissions today!</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'register' %}">Get Started</a>
+        <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}">Login</a>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyReferralCode() {
+    const code = '{{ profile.referral_code }}';
+    navigator.clipboard.writeText(code).then(() => {
+        alert('Referral code copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

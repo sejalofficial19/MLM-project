@@ -1,0 +1,47 @@
+{% extends 'base_modern.html' %}
+
+{% block title %}User Groups - MLM Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+        <div style="background: var(--warning-gradient); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600;">User Groups</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">Manage user permissions and group assignments</p>
+        </div>
+        
+        <div class="modern-card">
+            <div class="card-body-modern">
+                <div style="margin-bottom: 1rem;">
+                    <a href="/admin/" class="btn btn-outline">← Back to Admin</a>
+                    <a href="/admin/auth/group/add/" class="btn btn-primary" style="float: right;">Add Group</a>
+                </div>
+                
+                <div style="background: var(--card); border-radius: 8px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border);">
+                    <form method="get" style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="text" name="q" placeholder="Search groups..." style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground);">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table class="table">
+                        <thead>
+                            <tr style="background: var(--warning-gradient); color: white;">
+                                <th style="padding: 12px; border: none;">Name</th>
+                                <th style="padding: 12px; border: none;">Permissions</th>
+                                <th style="padding: 12px; border: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: 2rem; color: var(--muted-foreground);">No groups found. <a href="/admin/auth/group/add/" style="color: var(--primary);">Add the first one</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

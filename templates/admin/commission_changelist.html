@@ -1,0 +1,74 @@
+{% extends 'base_modern.html' %}
+{% load admin_urls static admin_list %}
+
+{% block title %}Commission Records - MLM Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+        <div style="background: var(--success-gradient); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600;">Commission Records</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">Track and manage MLM commission distributions</p>
+        </div>
+        
+        <div class="modern-card">
+            <div class="card-body-modern">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <a href="/admin/" class="btn btn-outline">← Back to Admin</a>
+                    <a href="{% url 'admin:accounts_commission_add' %}" class="btn btn-primary">Add Commission</a>
+                </div>
+                
+                {% if cl.has_filters %}
+                <div style="background: var(--card); border-radius: 8px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border);">
+                    <form method="get">
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            {% if cl.search_fields %}
+                            <input type="text" name="q" value="{{ cl.query }}" placeholder="Search commissions..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground);">
+                            {% endif %}
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+                
+                <div style="overflow-x: auto;">
+                    {% if result_list %}
+                    <table class="table" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--success-gradient); color: white;">
+                                <th style="padding: 12px; border: none; text-align: left;">From User</th>
+                                <th style="padding: 12px; border: none; text-align: left;">To User</th>
+                                <th style="padding: 12px; border: none; text-align: left;">Amount</th>
+                                <th style="padding: 12px; border: none; text-align: left;">Level</th>
+                                <th style="padding: 12px; border: none; text-align: left;">Created</th>
+                                <th style="padding: 12px; border: none; text-align: left;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                {% for item in result %}
+                                <td style="padding: 12px;">{{ item }}</td>
+                                {% endfor %}
+                                <td style="padding: 12px;">
+                                    <a href="{% url 'admin:accounts_commission_change' result.0.pk %}" class="btn btn-outline" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">Edit</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div style="text-align: center; padding: 3rem; color: var(--muted-foreground);">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="margin-bottom: 1rem; opacity: 0.5;">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                        </svg>
+                        <p style="margin: 0 0 1rem 0; font-size: 1.125rem;">No commission records found</p>
+                        <a href="{% url 'admin:accounts_commission_add' %}" class="btn btn-primary">Add the first commission</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

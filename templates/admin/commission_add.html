@@ -1,0 +1,67 @@
+{% extends 'base_modern.html' %}
+
+{% block title %}{% if original %}Change{% else %}Add{% endif %} Commission - MLM Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <div style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+        <div style="background: var(--success-gradient); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600;">{% if original %}Change{% else %}Add{% endif %} Commission</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">{% if original %}Update{% else %}Create new{% endif %} commission record</p>
+        </div>
+        
+        <div class="modern-card">
+            <div class="card-body-modern">
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="{% url 'admin:accounts_commission_changelist' %}" class="btn btn-outline">← Back to Commissions</a>
+                </div>
+                
+                <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    {% csrf_token %}
+                    
+                    <div style="background: var(--card); border-radius: 8px; padding: 20px; border: 1px solid var(--border);">
+                        <h3 style="margin: 0 0 1rem 0; color: var(--foreground); font-size: 16px; font-weight: 600;">Commission Details</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="id_from_user">From User</label>
+                            <select id="id_from_user" name="from_user" class="form-input" required>
+                                <option value="">Select user</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="id_to_user">To User</label>
+                            <select id="id_to_user" name="to_user" class="form-input" required>
+                                <option value="">Select user</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="id_amount">Amount</label>
+                                <input type="number" id="id_amount" name="amount" class="form-input" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="id_level">Level</label>
+                                <select id="id_level" name="level" class="form-input" required>
+                                    <option value="">Select level</option>
+                                    <option value="1">Level 1 (25%)</option>
+                                    <option value="2">Level 2 (18%)</option>
+                                    <option value="3">Level 3 (12%)</option>
+                                    <option value="4">Level 4 (7%)</option>
+                                    <option value="5">Level 5 (3%)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <a href="{% url 'admin:accounts_commission_changelist' %}" class="btn btn-outline">Cancel</a>
+                        <button type="submit" name="_save" class="btn btn-primary">Save Commission</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

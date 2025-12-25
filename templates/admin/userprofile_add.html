@@ -1,0 +1,114 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}{% if original %}Change{% else %}Add{% endif %} User Profile - MLM Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <div style="max-width: 800px; margin: 0 auto; padding: 2rem 1rem;">
+        <div style="background: var(--primary-gradient); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600;">{% if original %}Change{% else %}Add{% endif %} User Profile</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">{% if original %}Update{% else %}Create new{% endif %} user profile with MLM network details</p>
+        </div>
+        
+        <div class="modern-card">
+            <div class="card-body-modern">
+                <div style="margin-bottom: 1.5rem;">
+                    <a href="{% url 'admin:accounts_userprofile_changelist' %}" class="btn btn-outline">← Back to User Profiles</a>
+                </div>
+                
+                <form method="post" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    {% csrf_token %}
+                    
+                    {% if errors %}
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius); padding: 1rem; color: #dc2626; margin-bottom: 1rem;">
+                        {% for field, field_errors in errors.items %}
+                            {% for error in field_errors %}
+                                <p style="margin: 0; font-size: 0.875rem;">{{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <div style="background: var(--card); border-radius: 8px; padding: 20px; border: 1px solid var(--border);">
+                        <h3 style="margin: 0 0 1rem 0; color: var(--foreground); font-size: 16px; font-weight: 600;">User Information</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.user.id_for_label }}">{{ adminform.form.user.label }}</label>
+                            {{ adminform.form.user }}
+                            {% if adminform.form.user.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.user.help_text }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.phone_number.id_for_label }}">{{ adminform.form.phone_number.label }}</label>
+                            {{ adminform.form.phone_number }}
+                            {% if adminform.form.phone_number.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.phone_number.help_text }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--card); border-radius: 8px; padding: 20px; border: 1px solid var(--border);">
+                        <h3 style="margin: 0 0 1rem 0; color: var(--foreground); font-size: 16px; font-weight: 600;">MLM Details</h3>
+                        
+                        {% if adminform.form.referral_code %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.referral_code.id_for_label }}">{{ adminform.form.referral_code.label }}</label>
+                            {{ adminform.form.referral_code }}
+                            {% if adminform.form.referral_code.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.referral_code.help_text }}</p>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.referrer.id_for_label }}">{{ adminform.form.referrer.label }}</label>
+                            {{ adminform.form.referrer }}
+                            {% if adminform.form.referrer.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.referrer.help_text }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.tier.id_for_label }}">{{ adminform.form.tier.label }}</label>
+                            {{ adminform.form.tier }}
+                            {% if adminform.form.tier.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.tier.help_text }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.wallet_balance.id_for_label }}">{{ adminform.form.wallet_balance.label }}</label>
+                            {{ adminform.form.wallet_balance }}
+                            {% if adminform.form.wallet_balance.help_text %}
+                            <p style="font-size: 0.75rem; color: var(--muted-foreground); margin: 0.25rem 0 0 0;">{{ adminform.form.wallet_balance.help_text }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    {% if adminform.form.created_at %}
+                    <div style="background: var(--card); border-radius: 8px; padding: 20px; border: 1px solid var(--border);">
+                        <h3 style="margin: 0 0 1rem 0; color: var(--foreground); font-size: 16px; font-weight: 600;">Timestamps</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="{{ adminform.form.created_at.id_for_label }}">{{ adminform.form.created_at.label }}</label>
+                            {{ adminform.form.created_at }}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <a href="{% url 'admin:accounts_userprofile_changelist' %}" class="btn btn-outline">Cancel</a>
+                        <button type="submit" name="_save" class="btn btn-primary">Save{% if original %} Changes{% endif %}</button>
+                        {% if not original %}
+                        <button type="submit" name="_addanother" class="btn btn-secondary">Save and add another</button>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

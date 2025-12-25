@@ -1,0 +1,196 @@
+{% extends 'base_modern.html' %}
+
+{% block title %}MLM Network Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <!-- Header -->
+    <div style="border-bottom: 1px solid var(--border); background-color: var(--card);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <div>
+                    <h1 style="font-size: 1.5rem; font-weight: 700; color: var(--foreground); margin: 0;">MLM Network Admin</h1>
+                    <p style="font-size: 0.875rem; color: var(--muted-foreground); margin: 0;">Administration Panel</p>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9,22 9,12 15,12 15,22"></polyline>
+                    </svg>
+                    Main Site
+                </a>
+                <a href="/admin/logout/" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16,17 21,12 16,7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+        <!-- Welcome Card -->
+        <div class="referral-card" style="margin-bottom: 2rem;">
+            <div style="text-align: center;">
+                <h2 style="font-size: 2rem; font-weight: 700; margin: 0 0 0.5rem 0; color: var(--primary);">Welcome to Admin Panel</h2>
+                <p style="color: var(--muted-foreground); margin: 0;">Manage your MLM system, users, and commissions</p>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Users</span>
+                    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="stat-value">{{ total_users|default:"0" }}</div>
+                <div class="stat-label">Registered Members</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Commissions</span>
+                    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-value">{{ total_commissions|default:"0" }}</div>
+                <div class="stat-label">Commission Records</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-title">Total Earnings</span>
+                    <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                        <line x1="18" y1="12" x2="18" y2="12.01"></line>
+                    </svg>
+                </div>
+                <div class="stat-value">₹{{ total_earnings|default:"0" }}</div>
+                <div class="stat-label">Platform Earnings</div>
+            </div>
+        </div>
+
+        <!-- Admin Modules -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- User Management -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h3 style="font-size: 1.125rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        User Management
+                    </h3>
+                </div>
+                <div class="card-body-modern">
+                    <p style="color: var(--muted-foreground); margin: 0 0 1rem 0; font-size: 0.875rem;">Manage user profiles and accounts</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="/admin/accounts/userprofile/" class="btn btn-outline" style="justify-content: flex-start;">
+                            View All Users
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
+                        </a>
+                        <a href="/admin/accounts/userprofile/add/" class="btn btn-primary" style="justify-content: flex-start;">
+                            Add New User
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commission Management -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h3 style="font-size: 1.125rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                        </svg>
+                        Commission Management
+                    </h3>
+                </div>
+                <div class="card-body-modern">
+                    <p style="color: var(--muted-foreground); margin: 0 0 1rem 0; font-size: 0.875rem;">Track and manage commission records</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="/admin/accounts/commission/" class="btn btn-outline" style="justify-content: flex-start;">
+                            View All Commissions
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
+                        </a>
+                        <a href="/admin/accounts/commission/add/" class="btn btn-secondary" style="justify-content: flex-start;">
+                            Add Commission Record
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Management -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h3 style="font-size: 1.125rem; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        System Management
+                    </h3>
+                </div>
+                <div class="card-body-modern">
+                    <p style="color: var(--muted-foreground); margin: 0 0 1rem 0; font-size: 0.875rem;">System settings and administration</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <a href="/admin/auth/user/" class="btn btn-outline" style="justify-content: flex-start;">
+                            Django Users
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
+                        </a>
+                        <a href="/admin/auth/group/" class="btn btn-outline" style="justify-content: flex-start;">
+                            User Groups
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <path d="M9 18l6-6-6-6"></path>
+                            </svg>
+                        </a>
+                        <a href="/admin/auth/user/add/" class="btn btn-secondary" style="justify-content: flex-start;">
+                            Add Django User
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

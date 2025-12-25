@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Downline Tree - MLM System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>{{ profile.user.username }}'s Downline Tree</h4>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary" onclick="expandAll()">Expand All</button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="collapseAll()">Collapse All</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="tree-container" id="treeContainer">
+                    <div class="tree-node root-node">
+                        <div class="node-content">
+                            <strong>{{ profile.user.username }}</strong> 
+                            {% if profile == request.user.userprofile %}<span class="badge bg-primary">You</span>{% endif %}
+                            <br>
+                            <small>Tier: {{ profile.get_tier_display_name }} | Balance: ₹{{ profile.wallet_balance }}</small>
+                        </div>
+                        
+                        {% if tree_data %}
+                            <div class="tree-children">
+                                {% for node in tree_data %}
+                                    {% include 'tree_node.html' with node=node %}
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-muted mt-3">
+                                <p>No direct referrals yet. Share referral code: <code>{{ profile.referral_code }}</code></p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Network Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="stat-item">
+                    <div class="stat-number">{{ stats.direct_referrals }}</div>
+                    <div class="stat-label">Direct Referrals</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">{{ stats.total_referrals }}</div>
+                    <div class="stat-label">Total Network</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">₹{{ stats.total_commissions }}</div>
+                    <div class="stat-label">Total Commissions</div>
+                </div>
+            </div>
+        </div>
+        
+        {% if profile != request.user.userprofile %}
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <a href="{% url 'downline_tree' %}" class="btn btn-primary">Back to My Tree</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/tree.js' %}"></script>
+{% endblock %}

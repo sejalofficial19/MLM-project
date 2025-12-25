@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - MLM Network{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    <!-- Hero Section -->
+    <div class="hero-section mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="hero-title">Welcome back, {{ user.first_name }}!</h1>
+                <p class="hero-subtitle">Manage your network and track your earnings</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="referral-card">
+                    <div class="referral-label">Your Referral Code</div>
+                    <div class="referral-code" onclick="copyReferralCode()">
+                        {{ profile.referral_code }}
+                        <i class="copy-icon">📋</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card wallet-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">₹{{ profile.wallet_balance }}</div>
+                <div class="stat-label">Wallet Balance</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card tier-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value">{{ profile.get_tier_display_name }}</div>
+                <div class="stat-label">Current Tier</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card referral-card-stat">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">{{ profile.userprofile_set.count }}</div>
+                <div class="stat-label">Direct Referrals</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card commission-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value">{{ profile.commissions_received.count }}</div>
+                <div class="stat-label">Total Commissions</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Profile Card -->
+            <div class="modern-card mb-4">
+                <div class="card-header-modern">
+                    <h5>Profile Information</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="profile-grid">
+                        <div class="profile-item">
+                            <span class="profile-label">Username</span>
+                            <span class="profile-value">{{ user.username }}</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Email</span>
+                            <span class="profile-value">{{ user.email }}</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Phone</span>
+                            <span class="profile-value">{{ profile.phone_number }}</span>
+                        </div>
+                        {% if profile.referrer %}
+                        <div class="profile-item">
+                            <span class="profile-label">Referred By</span>
+                            <span class="profile-value">{{ profile.referrer.user.username }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Commissions -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Recent Commissions</h5>
+                </div>
+                <div class="card-body-modern">
+                    {% if profile.commissions_received.all %}
+                        <div class="commission-list">
+                            {% for commission in profile.commissions_received.all %}
+                                {% if forloop.counter <= 5 %}
+                                <div class="commission-item">
+                                    <div class="commission-info">
+                                        <div class="commission-from">{{ commission.from_user.user.username }}</div>
+                                        <div class="commission-date">{{ commission.created_at|date:"M d, Y" }}</div>
+                                    </div>
+                                    <div class="commission-details">
+                                        <div class="commission-amount">₹{{ commission.amount }}</div>
+                                        <div class="commission-level">Level {{ commission.level }}</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty-state">
+                            <div class="empty-icon">💸</div>
+                            <p>No commissions yet. Start referring to earn!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- Quick Actions -->
+            <div class="modern-card mb-4">
+                <div class="card-header-modern">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="action-buttons">
+                        <a href="{% url 'downline_tree' %}" class="action-btn primary">
+                            <span class="btn-icon">🌳</span>
+                            View Network Tree
+                        </a>
+                        <button onclick="copyReferralCode()" class="action-btn secondary">
+                            <span class="btn-icon">📋</span>
+                            Copy Referral Code
+                        </button>
+                        <a href="{% url 'register' %}" class="action-btn success">
+                            <span class="btn-icon">➕</span>
+                            Invite New Member
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commission Rates -->
+            <div class="modern-card">
+                <div class="card-header-modern">
+                    <h5>Commission Structure</h5>
+                </div>
+                <div class="card-body-modern">
+                    <div class="commission-structure">
+                        <div class="level-item">
+                            <span class="level-number">1</span>
+                            <span class="level-percentage">25%</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-number">2</span>
+                            <span class="level-percentage">18%</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-number">3</span>
+                            <span class="level-percentage">12%</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-number">4</span>
+                            <span class="level-percentage">7%</span>
+                        </div>
+                        <div class="level-item">
+                            <span class="level-number">5</span>
+                            <span class="level-percentage">3%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% else %}
+    <!-- Landing Page -->
+    <div class="landing-hero">
+        <div class="hero-content">
+            <h1 class="landing-title">Build Your Network Empire</h1>
+            <p class="landing-subtitle">Join thousands of successful entrepreneurs earning passive income through our proven MLM system</p>
+            <div class="hero-buttons">
+                <a href="{% url 'register' %}" class="hero-btn primary">Start Your Journey</a>
+                <a href="{% url 'login' %}" class="hero-btn secondary">Sign In</a>
+            </div>
+        </div>
+        <div class="hero-features">
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h3>Earn Commissions</h3>
+                <p>Up to 65% total commission across 5 levels</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌐</div>
+                <h3>Global Network</h3>
+                <p>Build your downline worldwide</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Real-time Tracking</h3>
+                <p>Monitor your network growth instantly</p>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyReferralCode() {
+    const code = '{{ profile.referral_code }}';
+    navigator.clipboard.writeText(code).then(() => {
+        showNotification('Referral code copied to clipboard!');
+    });
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification success';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 100);
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => document.body.removeChild(notification), 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base_modern.html' %}
+
+{% block title %}Django Users - MLM Admin{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 2rem 1rem;">
+        <div style="background: var(--warning-gradient); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; font-weight: 600;">Django Users</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9;">Manage system users and authentication</p>
+        </div>
+        
+        <div class="modern-card">
+            <div class="card-body-modern">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <a href="/admin/" class="btn btn-outline">← Back to Admin</a>
+                    <a href="{% url 'admin:auth_user_add' %}" class="btn btn-primary">Add User</a>
+                </div>
+                
+                <div style="background: var(--card); border-radius: 8px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border);">
+                    <form method="get">
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <input type="text" name="q" placeholder="Search users..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); color: var(--foreground);">
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div style="text-align: center; padding: 3rem; color: var(--muted-foreground);">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="margin-bottom: 1rem; opacity: 0.5;">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <p style="margin: 0 0 1rem 0; font-size: 1.125rem;">No users found</p>
+                    <a href="{% url 'admin:auth_user_add' %}" class="btn btn-primary">Add the first user</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
